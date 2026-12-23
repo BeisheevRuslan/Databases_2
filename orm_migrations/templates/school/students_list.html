@@ -1,0 +1,23 @@
+{% extends "school/base.html" %}
+{% load static %}
+
+{% block title %}Список учеников{% endblock %}
+
+{% block content %}
+<div class="row">
+    {% for student in object_list %}
+    <div class="col-md-6 mb-3">
+        <h3>{{ student.name }} ({{ student.group }})</h3>
+        <ul>
+            {% for teacher in student.teachers.all %}
+            <li>{{ teacher.name }}: {{ teacher.subject }}</li>
+            {% empty %}
+            <li>Нет учителей</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% empty %}
+    <p>Учеников пока нет</p>
+    {% endfor %}
+</div>
+{% endblock %}
